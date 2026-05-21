@@ -8,7 +8,11 @@ A full-stack, three-service Retrieval-Augmented Generation system built end-to-e
 
 ## Demo
 
-> _Add a screenshot or GIF here — e.g. `docs/demo.gif` — showing a repo being ingested and a question answered with source cards._
+Video Link - https://drive.google.com/file/d/1_UTHnA4W6tSs1d5k2d3gy-aR07rUZ8NX/view?usp=sharing
+
+<img width="521" height="474" alt="image" src="https://github.com/user-attachments/assets/5ca19944-1c30-4d65-9543-c90c334b2bcd" />
+<img width="419" height="364" alt="image" src="https://github.com/user-attachments/assets/ecd6436a-447c-472c-b472-6171d5430dda" />
+
 
 ---
 

@@ -1,0 +1,73 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: ragqa-pg
+    environment:
+      POSTGRES_USER: ${DB_USER:-ragqa}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ragqa}
+      POSTGRES_DB: ${DB_NAME:-ragqa}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-ragqa} -d ${DB_NAME:-ragqa}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No host port mapping — only services on the internal network reach it.
+    # This avoids conflicting with your existing retail360-postgres on 5433.
+    restart: unless-stopped
+
+  inference:
+    build:
+      context: ./inference-service
+    container_name: ragqa-inference
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      LLM_MODEL: ${LLM_MODEL:-minimax/minimax-m2.5:free}
+      CHROMA_DB_PATH: /app/chroma_db
+      CLONED_REPOS_PATH: /app/cloned_repos
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+    volumes:
+      - chroma_data:/app/chroma_db
+      - cloned_repos_data:/app/cloned_repos
+    # Uncomment for debugging — hit the Python service directly from the host:
+    # ports:
+    #   - "8000:8000"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    container_name: ragqa-backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-ragqa}
+      DB_USER: ${DB_USER:-ragqa}
+      DB_PASSWORD: ${DB_PASSWORD:-ragqa}
+      INFERENCE_SERVICE_URL: http://inference:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      inference:
+        condition: service_started
+    # Uncomment for debugging — hit Spring Boot directly from the host:
+    # ports:
+    #   - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ragqa-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  chroma_data:
+  cloned_repos_data:

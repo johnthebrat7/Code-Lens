@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/inference-service/venv/Scripts/python.exe",
+  "python.analysis.extraPaths": ["${workspaceFolder}/inference-service"]
+}

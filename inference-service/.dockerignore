@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+chroma_db/
+cloned_repos/
+tests/
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+.coverage

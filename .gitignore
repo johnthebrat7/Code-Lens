@@ -1,0 +1,25 @@
+cd D:\MoreProjects\rag-codebase-qa
+
+@"
+# Secrets — Docker Compose env file
+.env
+.env.local
+.env.*.local
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Python inference service (no .gitignore of its own)
+inference-service/.env
+inference-service/venv/
+inference-service/__pycache__/
+inference-service/**/__pycache__/
+inference-service/**/*.pyc
+inference-service/chroma_db/
+inference-service/cloned_repos/
+inference-service/.pytest_cache/
+
+# Docker build leftovers (rare, but doesn't hurt)
+**/.dockerignore.bak
+"@ | Set-Content .gitignore -Encoding UTF8
